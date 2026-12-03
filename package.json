@@ -44,7 +44,7 @@
     "snapshot": "npx standard-version --no-verify --skip.changelog --prerelease snapshot --releaseCommitMessageFormat 'chore(snapshot): {{currentTag}}'"
   },
   "dependencies": {
-    "mongoose": "^9.13.1"
+    "mongoose": "^9.13.2"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
