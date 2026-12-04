@@ -62,13 +62,10 @@
   },
   "overrides": {
     "cross-spawn": "7.1.0",
-    "test-exclude@6": {
-      "glob": "11.1.0"
-    },
-    "rimraf": "5.0.10",
-    "js-yaml": "4.3.2",
-    "brace-expansion": "2.1.7",
-    "@isaacs/brace-expansion": "5.0.1",
+    "js-yaml@3": "3.15.2",
+    "brace-expansion@1": "1.1.22",
+    "brace-expansion@2": "2.1.8",
+    "brace-expansion@5": "5.1.2",
     "lodash": "4.18.1",
     "replace": {
       "minimatch": "3.1.5"
