@@ -44,13 +44,13 @@
     "snapshot": "npx standard-version --no-verify --skip.changelog --prerelease snapshot --releaseCommitMessageFormat 'chore(snapshot): {{currentTag}}'"
   },
   "dependencies": {
-    "mongoose": "^9.13.2"
+    "mongoose": "^9.13.3"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "audit-ci": "7.1.0",
+    "audit-ci": "7.1.1",
     "eslint": "10.16.0",
-    "eslint-plugin-jest": "^29.17.2",
+    "eslint-plugin-jest": "^29.17.4",
     "globals": "^17.15.0",
     "jest": "30.5.2",
     "jest-junit": "17.0.0",
@@ -61,18 +61,18 @@
     "standard-version": "9.5.0"
   },
   "overrides": {
-    "cross-spawn": "7.1.0",
-    "js-yaml@3": "3.15.2",
+    "cross-spawn": "7.1.2",
+    "js-yaml@3": "3.15.3",
     "brace-expansion@1": "1.1.22",
     "brace-expansion@2": "2.1.8",
-    "brace-expansion@5": "5.1.2",
+    "brace-expansion@5": "5.1.4",
     "lodash": "4.18.1",
     "replace": {
       "minimatch": "3.1.5"
     },
-    "browserslist": "4.28.7",
+    "browserslist": "4.29.6",
     "@humanfs/node": "0.16.8",
-    "baseline-browser-mapping": "2.11.0",
+    "baseline-browser-mapping": "2.11.43",
     "handlebars": "4.7.10"
   },
   "peerDependencies": {
