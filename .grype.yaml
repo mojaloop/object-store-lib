@@ -1,40 +1,30 @@
-# Grype vulnerability scanning configuration for object-store-lib
-# This is a library project without Docker images, so we use source scanning
 scan-type: source
-
-# Enable vulnerability scanning
 disabled: false
-
-# Vulnerability ignore rules
-# Add specific CVEs here if they are false positives or acceptable risks
 ignore:
-  # Example format for ignoring specific vulnerabilities:
-  # - vulnerability: "CVE-2023-xxxxx"
-  #   reason: "False positive in dev dependency that doesn't affect production"
-  # - vulnerability: "GHSA-xxxx-xxxx-xxxx"
-  #   package:
-  #     name: "package-name"
-  #     version: "1.0.0"
-  #   reason: "Not exploitable in our usage context"
-
-# Output formats for scan results
+  - vulnerability: GHSA-c859-jr93-m5j4
+    include-aliases: true
+    reason: 'minimatch 9.0.9 (glob 10 via test-exclude 7, babel-plugin-istanbul, jest; @typescript-eslint/typescript-estree via eslint-plugin-jest) and 10.2.5 (glob 13 and test-exclude via jest and nyc). Dev/test-time only. Fixed only in minimatch 11.0.8; no patched 9.x or 10.x release exists and consumers ask for ^9 / ^10.'
+  - vulnerability: GHSA-3g3m-2fjr-6pw4
+    include-aliases: true
+    reason: 'glob 10.5.0 (test-exclude 7 via babel-plugin-istanbul and jest). Dev/test-time only. Fixed in glob 13.0.7 and 14.0.2; no patched 10.x release exists and test-exclude 7 asks for ^10.4.1.'
+  - vulnerability: GHSA-qxr8-q827-836c
+    include-aliases: true
+    reason: 'glob 13.0.7 (jest-config, jest-runtime, @jest/reporters via jest; nyc and test-exclude 8 via nyc). Dev/test-time only. Fixed only in glob 14.0.6; no patched 13.x release exists and consumers ask for ^13.0.6.'
+  - vulnerability: GHSA-g3hv-75wg-m249
+    include-aliases: true
+    reason: 'minimatch 9.0.9 (glob 10 via test-exclude 7, babel-plugin-istanbul, jest; @typescript-eslint/typescript-estree via eslint-plugin-jest) and 10.2.5 (glob 13 and test-exclude via jest and nyc). Dev/test-time only. Fixed only in minimatch 11.0.1; no patched 9.x or 10.x release exists and consumers ask for ^9 / ^10.'
+  - vulnerability: GHSA-c6wh-w8c3-cv3g
+    include-aliases: true
+    reason: 'glob 10.5.0 (test-exclude 7 via babel-plugin-istanbul and jest) and 13.0.7 (jest-config, jest-runtime, @jest/reporters via jest; nyc and test-exclude 8 via nyc). Dev/test-time only. Fixed only in glob 14.0.6; no patched 10.x or 13.x release exists and consumers ask for ^10.4.1 / ^13.0.6.'
 output:
-  - "table"  # Human-readable table format
-  - "json"   # Machine-readable JSON for further processing
-
-# Grype configuration options
-quiet: false                    # Show progress and status messages
-check-for-app-update: false     # Don't check for Grype updates during CI
-only-fixed: false               # Show all vulnerabilities, not just those with fixes
-add-cpes-if-none: false         # Don't add CPEs if none are found
-by-cve: false                   # Group by vulnerability rather than CVE
-
-# Database settings
+  - table
+  - json
+quiet: false
+check-for-app-update: false
+only-fixed: false
+add-cpes-if-none: false
+by-cve: false
 db:
-  auto-update: true             # Auto-update the vulnerability database
-  validate-age: true            # Validate the age of the vulnerability database
-  max-allowed-built-age: 120h   # Maximum age of the vulnerability database (5 days)
-
-# Severity thresholds (handled by the orb, but documented here for clarity)
-# The build will fail on Critical, High, or Medium severity vulnerabilities
-# Low and Negligible severities are reported but won't fail the build
+  auto-update: true
+  validate-age: true
+  max-allowed-built-age: 120h
